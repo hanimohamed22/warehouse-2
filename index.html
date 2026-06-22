@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<!-- saved from url=(0355)file:///C:/Users/hanim/OneDrive/Desktop/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%88%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%A9%20%D9%85%D8%AE%D8%B2%D9%86%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A7%D8%AA%20-%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86%D8%A9%20%D8%B6%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%AD.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة ومراقبة مخزن المهمات - النسخة المؤمنة ضد المسح</title>
+    <script src="./نظام إدارة ومراقبة مخزن المهمات - النسخة المؤمنة ضد المسح_files/xlsx.full.min.js.download"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --return-color: #2980b9;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container { max-width: 1650px; margin: 0 auto; }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .status-badge { background-color: #444; padding: 8px 15px; border-radius: 20px; font-size: 14px; }
+        .admin-mode { background-color: var(--success-color); }
+        
+        .sheets-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            align-items: center;
+        }
+        .sheet-container {
+            display: flex;
+            align-items: center;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .sheet-tab {
+            padding: 10px 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            color: #555;
+        }
+        .sheet-container.active { background: var(--primary-color); }
+        .sheet-container.active .sheet-tab { color: white; }
+        
+        .sheet-tab.master-tab { background: #8e44ad; color: white; border-radius: 5px; padding: 10px 20px; }
+        .sheet-tab.master-tab.active { background: #6c3483; box-shadow: 0 0 10px rgba(142,68,173,0.5); }
+        
+        .sheet-nav-btn {
+            background: rgba(0,0,0,0.05);
+            color: #333;
+            border: none;
+            padding: 10px 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .sheet-container.active .sheet-nav-btn { color: white; background: rgba(255,255,255,0.1); }
+        
+        .btn-delete-sheet { color: #e74c3c; font-weight: bold; }
+        .btn-add-sheet { background: var(--success-color); color: white; width: auto; padding: 10px 15px; border-radius: 5px; }
+
+        .grid { display: grid; grid-template-columns: 1fr 3.5fr; gap: 20px; }
+        @media (max-width: 1200px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); height: fit-content; }
+        h2 { margin-top: 0; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .search-box { padding: 15px; font-size: 18px; border: 2px solid var(--accent-color); margin-bottom: 15px; width: 100%; box-sizing: border-box; border-radius: 6px; }
+        
+        button { width: 100%; padding: 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-primary { background-color: var(--accent-color); color: white; }
+        .btn-lock { background-color: #7f8c8d; color: white; width: auto; padding: 8px 15px; }
+        
+        .btn-edit { background-color: #f39c12; color: white; padding: 4px 8px; font-size: 12px; border-radius: 4px; width: auto; display: inline-block; margin-left: 4px; }
+        .btn-delete-item { background-color: var(--danger-color); color: white; padding: 4px 8px; font-size: 12px; border-radius: 4px; width: auto; display: inline-block; }
+        
+        .excel-zone { border: 2px dashed #27ae60; padding: 15px; border-radius: 6px; text-align: center; background: #f9fffb; margin-top: 15px; }
+        
+        /* أزرار الحماية الاحتياطية الجديدة */
+        .backup-zone { border: 2px dashed #9b59b6; padding: 15px; border-radius: 6px; text-align: center; background: #faf5fc; margin-top: 15px; }
+        .btn-backup { background-color: #9b59b6; color: white; font-size: 13px; padding: 8px; margin-bottom: 8px; }
+        .btn-backup:hover { background-color: #8e44ad; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: center; }
+        th { background-color: var(--primary-color); color: white; }
+        td.align-right { text-align: right; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .res-badge { background-color: #2c3e50; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+        .disabled-layer { opacity: 0.4; pointer-events: none; }
+        .action-col { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1 style="margin:0; font-size: 24px;">نظام إدارة ومراقبة مخزن المهمات الكهربائية والميكانيكية</h1>
+            <p style="margin:5px 0 0 0; font-size: 14px;">نسخة أمان المشروع 🛡️: نظام النسخ الاحتياطي التلقائي واستعادة البيانات ضد المسح</p>
+        </div>
+        <div>
+            <span id="statusTxt" class="status-badge admin-mode">⚡ وضع المسؤول (صلاحية كاملة)</span>
+            <button id="authBtn" class="btn-lock" onclick="toggleAuth()">قفل الصلاحية 🔒</button>
+        </div>
+    </header>
+
+    <div class="sheets-bar">
+        <strong style="margin-left: 10px; color: #333;">📁 الشيتات الحالية:</strong>
+        <button class="sheet-tab master-tab" id="masterTabBtn" onclick="switchSheet(&#39;MASTER_TOTAL&#39;)">📊 الشيت المجمع (تلقائي)</button>
+        <div id="dynamicTabsContainer" style="display: flex; gap: 8px;">
+                <div class="sheet-container ">
+                    <button class="sheet-tab" onclick="switchSheet(&#39;كهرباء 1&#39;)">كهرباء 1</button>
+                    
+                <button class="sheet-nav-btn" onclick="moveSheetUp(&#39;كهرباء 1&#39;, event)">▶</button>
+                <button class="sheet-nav-btn" onclick="moveSheetDown(&#39;كهرباء 1&#39;, event)">◀</button>
+                <button class="sheet-nav-btn btn-delete-sheet" onclick="deleteSheet(&#39;كهرباء 1&#39;, event)">❌</button>
+            
+                </div>
+            
+                <div class="sheet-container ">
+                    <button class="sheet-tab" onclick="switchSheet(&#39;كهرباء 2&#39;)">كهرباء 2</button>
+                    
+                <button class="sheet-nav-btn" onclick="moveSheetUp(&#39;كهرباء 2&#39;, event)">▶</button>
+                <button class="sheet-nav-btn" onclick="moveSheetDown(&#39;كهرباء 2&#39;, event)">◀</button>
+                <button class="sheet-nav-btn btn-delete-sheet" onclick="deleteSheet(&#39;كهرباء 2&#39;, event)">❌</button>
+            
+                </div>
+            
+                <div class="sheet-container active">
+                    <button class="sheet-tab" onclick="switchSheet(&#39;ميكانيكا 1&#39;)">ميكانيكا 1</button>
+                    
+                <button class="sheet-nav-btn" onclick="moveSheetUp(&#39;ميكانيكا 1&#39;, event)">▶</button>
+                <button class="sheet-nav-btn" onclick="moveSheetDown(&#39;ميكانيكا 1&#39;, event)">◀</button>
+                <button class="sheet-nav-btn btn-delete-sheet" onclick="deleteSheet(&#39;ميكانيكا 1&#39;, event)">❌</button>
+            
+                </div>
+            </div>
+        <button id="addSheetBtn" class="btn-add-sheet" onclick="createNewSheet()">➕ إضافة شيت جديد</button>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>لوحة الإدارة والرفع</h2>
+            <div id="formContainer" class="">
+                <div id="formRestrictionNotice" style="color: rgb(230, 126, 34); font-weight: bold; margin-bottom: 10px; display: block; font-size: 13px;">⚠️ يرجى اختيار شيت فرعي لإضافة البنود.</div>
+                <form id="stockForm" onsubmit="saveSingleItem(event)" class="disabled-layer">
+                    <div class="form-group">
+                        <label>المسلسل (م)</label>
+                        <input type="text" id="mCode" placeholder="مثال: 288">
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الصنف</label>
+                        <input type="text" id="mName" placeholder="اسم الكابل أو اللوحة" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>الوحدة</label>
+                        <input type="text" id="mUnit" placeholder="عدد / متر">
+                    </div>
+                    <div class="form-group">
+                        <label>الوارد</label>
+                        <input type="number" id="mIn" value="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #2980b9;">المرتجع</label>
+                        <input type="number" id="mReturn" value="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label>المنصرف</label>
+                        <input type="number" id="mOut" value="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label>الملاحظات</label>
+                        <input type="text" id="mNotes" placeholder="تفاصيل إضافية">
+                    </div>
+                    <button type="submit" id="submitFormBtn" class="btn-primary">حفظ/تحديث البند</button>
+                    <button type="button" id="cancelEditBtn" onclick="resetFormState()" style="background-color: #95a5a6; color: white; margin-top: 8px; display: none;">إلغاء وضع التعديل ↩️</button>
+                </form>
+
+                <div class="excel-zone" id="excelZoneArea" style="display: none;">
+                    <label style="color: #27ae60; margin-bottom: 8px; font-weight: bold; display: block;">📥 رفع إكسيل في الشيت الحالي</label>
+                    <input type="file" id="excelFile" accept=".xlsx, .xls" style="font-size: 12px; width: 100%;" onchange="processMasterExcel(this)">
+                </div>
+
+                <div class="backup-zone">
+                    <label style="color: #8e44ad; margin-bottom: 8px; font-weight: bold; display: block;">🛡️ أمان وحماية مخزن المشروع</label>
+                    <button type="button" class="btn-backup" onclick="exportBackupData()">💾 تحميل نسخة احتياطية من المخزن</button>
+                    <label style="font-size: 11px; color:#555; display:block; margin-bottom:4px;">↩️ استعادة المخزن من نسخة سابقة:</label>
+                    <input type="file" id="backupFile" accept=".json" style="font-size: 11px; width: 100%;" onchange="importBackupData(this)">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 id="tableTitle">عرض شيت فرعي: [ ميكانيكا 1 ]</h2>
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث هنا عن أي صنف في الشيت الحالي..." onkeyup="filterWarehouseTable()">
+            
+            <div style="display: flex; justify-content: flex-end;">
+                <button onclick="clearCurrentSheetData()" id="clearBtn" class="btn-lock" style="background-color: var(--danger-color); display: none; padding: 6px 12px; font-size: 13px; margin-bottom: 10px;">🗑️ مسح بيانات هذا الشيت بالكامل</button>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 7%;">م</th>
+                            <th style="width: 26%;">الصنف</th>
+                            <th style="width: 8%;">الوحدة</th>
+                            <th style="width: 9%; background-color: #d4edda; color: #155724;">الوارد</th>
+                            <th style="width: 9%; background-color: #e3f2fd; color: #0d47a1;">المرتجع</th>
+                            <th style="width: 9%; background-color: #f8d7da; color: #721c24;">المنصرف</th>
+                            <th style="width: 11%; background-color: #fff3cd; color: #856404;">الرصيد الفعلي</th>
+                            <th style="width: 11%;">ملاحظات / المصدر</th>
+                            <th class="action-col" id="thAction" style="width: 13%; display: none;">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="warehouseTableBody"><tr>
+                <td><strong>36</strong></td>
+                <td class="align-right">لفة  خرطوم 25 مقاوم أحمر</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>43</strong></td>
+                <td class="align-right">لفة خرطوم 20 مقاوم رمادى</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>44</strong></td>
+                <td class="align-right">لفة خرطوم 25 مقاوم رمادى</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>62</strong></td>
+                <td class="align-right">بواط10*10سم مانع مياة</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">50</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">36</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">14</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>57</strong></td>
+                <td class="align-right">بواط10*15سم مانع مياة</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>51</strong></td>
+                <td class="align-right">بواط19*24سم مانع مياة</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">21</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">14</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>5</strong></td>
+                <td class="align-right">جلبة 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>6</strong></td>
+                <td class="align-right">جلبة 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>8</strong></td>
+                <td class="align-right">جلبة 40 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">140</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">140</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>72</strong></td>
+                <td class="align-right">جلندة  بلاستيك  36 PG</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">16</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">16</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>18</strong></td>
+                <td class="align-right">جلندة  بلاستيك  25 PG</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">49</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">42</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>96</strong></td>
+                <td class="align-right">جلندة بلاستيك PG9</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>32</strong></td>
+                <td class="align-right">جلندة بلاستيك  PG 7</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">25</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">13</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">12</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>26</strong></td>
+                <td class="align-right">جلندة بلاستيك  PG16</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">26</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">24</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>87</strong></td>
+                <td class="align-right">جلندة فليكسبل 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">605</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">597</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">8</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>37</strong></td>
+                <td class="align-right">جلندة نحاس   63S</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">1</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>35</strong></td>
+                <td class="align-right">جلندة نحاس 63L</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">8</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">7</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>34</strong></td>
+                <td class="align-right">جلندة نحاس 50L</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>7</strong></td>
+                <td class="align-right">ريكم احمر فاي 20</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2.7</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2.7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>45</strong></td>
+                <td class="align-right">ريكم احمر فاي 8</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">135</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">115</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">20</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>86</strong></td>
+                <td class="align-right">ريكم ارث فاي 15</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">17</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0.3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">16.7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>85</strong></td>
+                <td class="align-right">ريكم ارث فاي 25</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0.8</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0.2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>84</strong></td>
+                <td class="align-right">ريكم ارث فاي 18</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">204</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">106</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">98</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>88</strong></td>
+                <td class="align-right">ريكم احمر فاي 25</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">3.65</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0.95</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2.7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>98</strong></td>
+                <td class="align-right">ريكم ازرق فاي 25</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2.65</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0.3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2.35</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>97</strong></td>
+                <td class="align-right">ريكم اصفر فاي 25</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2.65</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>99</strong></td>
+                <td class="align-right">ريكم ازرق فاي 30</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">6</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">6</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>83</strong></td>
+                <td class="align-right">ريكم اسود فاي 30</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">4.05</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">3.1</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0.95</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>3</strong></td>
+                <td class="align-right">ريكم احمر فاي 30</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">3.7</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0.3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">3.4</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>17</strong></td>
+                <td class="align-right">ريكم اصفر فاي 35</td>
+                <td><span style="color:#16a085; font-weight:bold;">متر</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">5</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">2.3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2.7</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>91</strong></td>
+                <td class="align-right">علاية مخرج pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">450</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">450</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>73</strong></td>
+                <td class="align-right">علبة 7*10سم الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>90</strong></td>
+                <td class="align-right">غطاء مخرج pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">660</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">497</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">163</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>100</strong></td>
+                <td class="align-right">كوس نحاس 10/8مم صيني</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">45</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">33</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">12</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>9</strong></td>
+                <td class="align-right">قفيز20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>10</strong></td>
+                <td class="align-right">قفيز25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>12</strong></td>
+                <td class="align-right">قفيز40 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">454</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">454</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>74</strong></td>
+                <td class="align-right">كوس باى ميتالك قطاع 70مم المسله</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">12</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">11</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>38</strong></td>
+                <td class="align-right">كوس باى ميتالك قطاع400مم المسله</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>95</strong></td>
+                <td class="align-right">كوع20مم نفخ الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">400</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">170</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">230</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>94</strong></td>
+                <td class="align-right">كوع25مم نفخ الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">285</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">285</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>92</strong></td>
+                <td class="align-right">كوع40مم نفخ الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">10</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">9</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>89</strong></td>
+                <td class="align-right">كوع50مم نفخ الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>13</strong></td>
+                <td class="align-right">لاكور(ادابتور) 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">43</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">43</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>14</strong></td>
+                <td class="align-right">لاكور(ادابتور) 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">44</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">35</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">9</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>15</strong></td>
+                <td class="align-right">لاكور(ادابتور) 32 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">500</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">500</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>16</strong></td>
+                <td class="align-right">لاكور(ادابتور) 40 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">19</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">19</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>40</strong></td>
+                <td class="align-right">لفة  خرطوم 25 مقاوم أزرق</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>46</strong></td>
+                <td class="align-right">لفة خرطوم 40 مقاوم رمادى</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>82</strong></td>
+                <td class="align-right">لفةخرطوم فليكسيبل 40ممPVC</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>4</strong></td>
+                <td class="align-right">ماسورة 40 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">15</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">12</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>1</strong></td>
+                <td class="align-right">ماسور ة 20 مم PVC</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>2</strong></td>
+                <td class="align-right">ماسورة 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">400</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">400</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>23</strong></td>
+                <td class="align-right">مخرج ثلاثى 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">364</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">20</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">344</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>31</strong></td>
+                <td class="align-right">مخرج ثلاثى 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">233</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">21</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">212</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>24</strong></td>
+                <td class="align-right">مخرج حرف واى 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>22</strong></td>
+                <td class="align-right">مخرج حرف يو 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>30</strong></td>
+                <td class="align-right">مخرج حرف يو 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">834</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">84</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">750</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>25</strong></td>
+                <td class="align-right">مخرج رباعى 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>33</strong></td>
+                <td class="align-right">مخرج رباعى 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">220</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">220</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>20</strong></td>
+                <td class="align-right">مخرج زاوية 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">32</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">5</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">27</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>28</strong></td>
+                <td class="align-right">مخرج زاوية 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">14</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">14</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>21</strong></td>
+                <td class="align-right">مخرج عدل 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">210</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">15</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">195</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>29</strong></td>
+                <td class="align-right">مخرج عدل 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">191</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">15</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">176</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>19</strong></td>
+                <td class="align-right">مخرج نهاية 20 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">20</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">15</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">5</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>27</strong></td>
+                <td class="align-right">مخرج نهاية 25 pvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>75</strong></td>
+                <td class="align-right">جهاز ارسنج سستم S160</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">1</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>76</strong></td>
+                <td class="align-right">حاربة ارث نحاس 1.50 مم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>77</strong></td>
+                <td class="align-right">حاربة ارث نحاس 5/8  120 مم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">4</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">4</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>78</strong></td>
+                <td class="align-right">جلبة نحاس 25 مم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>79</strong></td>
+                <td class="align-right">جلبة نحاس 5/8</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>80</strong></td>
+                <td class="align-right">بارود 115 مم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>81</strong></td>
+                <td class="align-right">كابل أرث 1* 70مم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">35</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">35</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>41</strong></td>
+                <td class="align-right">علبة7*7سم الرحاب5سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">10</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">10</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>42</strong></td>
+                <td class="align-right">علبة7*7سم بيت الهندسة3سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>47</strong></td>
+                <td class="align-right">لفة خرطوم فليكسيبل20ممPVC</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">31</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">26</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">5</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>48</strong></td>
+                <td class="align-right">لفة خرطوم فليكسيبل25ممPVC</td>
+                <td><span style="color:#16a085; font-weight:bold;">لفة</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">7</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">4</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>49</strong></td>
+                <td class="align-right">جلنده نحاس 50s</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">8</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">3</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">5</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>50</strong></td>
+                <td class="align-right">كوس باى ميتالك قطاع  50مم المسله</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">2</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>52</strong></td>
+                <td class="align-right">جلبه 32مم الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">6</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">2</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">4</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>11</strong></td>
+                <td class="align-right">قفيز 50ممpvc</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">39</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">30</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">9</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>93</strong></td>
+                <td class="align-right">كوع 32مم نفخ الرحاب</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">0</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>39</strong></td>
+                <td class="align-right">غطاء  ترى 80 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">39</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">39</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>53</strong></td>
+                <td class="align-right">مسلوب 30 × 70 سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>54</strong></td>
+                <td class="align-right">تى  15 × 30 × 30  ×75سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>55</strong></td>
+                <td class="align-right">تى 30 × 30 × 30 ×90سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">4</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">1</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">3</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>56</strong></td>
+                <td class="align-right">تى 15 × 15×15×75سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>58</strong></td>
+                <td class="align-right">كوع  15 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">5</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">5</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>59</strong></td>
+                <td class="align-right">مسلوب 10×30 سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">2</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">1</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>60</strong></td>
+                <td class="align-right">مسلوب 15×30 سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">5</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">5</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>61</strong></td>
+                <td class="align-right">غطاء تراى 70 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">18</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">18</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>63</strong></td>
+                <td class="align-right">غطاء تراى 60 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">18</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">9</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">9</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>64</strong></td>
+                <td class="align-right">كروس 30*30*30*10سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>65</strong></td>
+                <td class="align-right">كروس 20*10*10*10سم بالغطاء</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">1</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">0</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>66</strong></td>
+                <td class="align-right">كوس نحاس 6/8مم صينى</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">12</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">10</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">2</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>67</strong></td>
+                <td class="align-right">غطاء تراى 10 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">54</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">54</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>68</strong></td>
+                <td class="align-right">غطاء تراى 20 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">25</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">24</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">1</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>69</strong></td>
+                <td class="align-right">غطاء تراى 30 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">131</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">131</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">0</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>70</strong></td>
+                <td class="align-right">غطاء تراى 40 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">101</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">60</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">41</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr><tr>
+                <td><strong>71</strong></td>
+                <td class="align-right">غطاء تراى 50 سم</td>
+                <td><span style="color:#16a085; font-weight:bold;">عدد</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">96</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">0</td>
+                <td style="color:#c62828; font-weight:bold;">9</td>
+                <td><span class="res-badge" style="background-color:#8e44ad;">87</span></td>
+                <td><span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: كهرباء 2</span></td>
+                
+            </tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ADMIN_PASSWORD = "Admin@Storage2026";
+    let isAdmin = false;
+    
+    let projectSheets = JSON.parse(localStorage.getItem('multi_warehouse_sheets')) || {
+        "كهرباء 1": [],
+        "كهرباء 2": [],
+        "ميكانيكا 1": []
+    };
+    
+    let currentSheet = "MASTER_TOTAL";
+    let currentEditIndex = -1;
+
+    function toggleAuth() {
+        if (!isAdmin) {
+            let pass = prompt("الرجاء إدخال كلمة السر لتفعيل الصلاحية الكامله والإدارة:");
+            if (pass === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.getElementById('formContainer').classList.remove('disabled-layer');
+                document.getElementById('addSheetBtn').classList.remove('disabled-layer');
+                document.getElementById('statusTxt').innerText = "⚡ وضع المسؤول (صلاحية كاملة)";
+                document.getElementById('statusTxt').classList.add('admin-mode');
+                document.getElementById('authBtn').innerText = "قفل الصلاحية 🔒";
+                evalFormRestriction();
+                showActionColumn(true);
+            } else if (pass !== null) {
+                alert("كلمة السر خاطئة!");
+            }
+        } else {
+            isAdmin = false;
+            document.getElementById('formContainer').classList.add('disabled-layer');
+            document.getElementById('addSheetBtn').classList.add('disabled-layer');
+            document.getElementById('statusTxt').innerText = "وضع الاطلاع فقط (للموظفين والموقع)";
+            document.getElementById('statusTxt').classList.remove('admin-mode');
+            document.getElementById('authBtn').innerText = "تفعيل التعديل واستيراد الشيت 🔑";
+            resetFormState();
+            showActionColumn(false);
+        }
+    }
+
+    function evalFormRestriction() {
+        if(!isAdmin) return;
+        const formNotice = document.getElementById('formRestrictionNotice');
+        const stockForm = document.getElementById('stockForm');
+        const excelZone = document.getElementById('excelZoneArea');
+        const clearBtn = document.getElementById('clearBtn');
+
+        if (currentSheet === "MASTER_TOTAL") {
+            formNotice.style.display = "block";
+            stockForm.classList.add('disabled-layer');
+            excelZone.style.display = "none";
+            if(clearBtn) clearBtn.style.display = "none";
+        } else {
+            formNotice.style.display = "none";
+            stockForm.classList.remove('disabled-layer');
+            excelZone.style.display = "block";
+            if(clearBtn) clearBtn.style.display = "block";
+        }
+    }
+
+    function showActionColumn(show) {
+        if(currentSheet === "MASTER_TOTAL") {
+            document.getElementById('thAction').style.display = "none";
+        } else {
+            document.getElementById('thAction').style.display = show ? "table-cell" : "none";
+        }
+        renderWarehouseTable();
+    }
+
+    function createNewSheet() {
+        if (!isAdmin) return;
+        let sheetName = prompt("أدخل اسم الشيت الجديد:");
+        if (!sheetName) return;
+        sheetName = sheetName.trim();
+        if (sheetName === "MASTER_TOTAL" || projectSheets[sheetName]) {
+            alert("هذا الاسم موجود بالفعل أو غير متاح!");
+            return;
+        }
+        projectSheets[sheetName] = [];
+        saveToLocalStorage();
+        renderTabs();
+        switchSheet(sheetName);
+    }
+
+    function deleteSheet(sheetName, event) {
+        event.stopPropagation();
+        if (!isAdmin) return;
+        if (confirm(`هل أنت متأكد تماماً من حذف شيت (${sheetName}) بكل بنوده نهائياً؟`)) {
+            delete projectSheets[sheetName];
+            saveToLocalStorage();
+            renderTabs();
+            switchSheet("MASTER_TOTAL");
+        }
+    }
+
+    function moveSheetUp(sheetName, event) {
+        event.stopPropagation();
+        let keys = Object.keys(projectSheets);
+        let index = keys.indexOf(sheetName);
+        if (index <= 0) return;
+        swapKeys(keys, index, index - 1);
+    }
+
+    function moveSheetDown(sheetName, event) {
+        event.stopPropagation();
+        let keys = Object.keys(projectSheets);
+        let index = keys.indexOf(sheetName);
+        if (index >= keys.length - 1 || index === -1) return;
+        swapKeys(keys, index, index + 1);
+    }
+
+    function swapKeys(keys, idx1, idx2) {
+        let temp = keys[idx1];
+        keys[idx1] = keys[idx2];
+        keys[idx2] = temp;
+        let reorderedSheets = {};
+        keys.forEach(k => { reorderedSheets[k] = projectSheets[k]; });
+        projectSheets = reorderedSheets;
+        saveToLocalStorage();
+        renderTabs();
+    }
+
+    function renderTabs() {
+        const container = document.getElementById('dynamicTabsContainer');
+        container.innerHTML = "";
+        Object.keys(projectSheets).forEach((name) => {
+            const isActive = currentSheet === name ? 'active' : '';
+            let navButtons = isAdmin ? `
+                <button class="sheet-nav-btn" onclick="moveSheetUp('${name}', event)">▶</button>
+                <button class="sheet-nav-btn" onclick="moveSheetDown('${name}', event)">◀</button>
+                <button class="sheet-nav-btn btn-delete-sheet" onclick="deleteSheet('${name}', event)">❌</button>
+            ` : '';
+            container.innerHTML += `
+                <div class="sheet-container ${isActive}">
+                    <button class="sheet-tab" onclick="switchSheet('${name}')">${name}</button>
+                    ${navButtons}
+                </div>
+            `;
+        });
+    }
+
+    function switchSheet(sheetName) {
+        currentSheet = sheetName;
+        document.querySelectorAll('.sheet-container').forEach(t => t.classList.remove('active'));
+        document.getElementById('masterTabBtn').classList.remove('active');
+        if(sheetName === "MASTER_TOTAL") {
+            document.getElementById('masterTabBtn').classList.add('active');
+            document.getElementById('tableTitle').innerText = "عرض: الشيت المجمع الشامل لكافة بنود المشروع";
+        } else {
+            renderTabs();
+            document.getElementById('tableTitle').innerText = `عرض شيت فرعي: [ ${sheetName} ]`;
+        }
+        resetFormState();
+        evalFormRestriction();
+        showActionColumn(isAdmin);
+    }
+
+    /* ميزات الحماية والنسخ الاحتياطي السحابي المحلي */
+    function exportBackupData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(projectSheets, null, 2));
+        const downloadAnchor = document.createElement('a');
+        const date = new Date().toISOString().slice(0,10);
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `مخزن_المشروع_احتياطي_${date}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    function importBackupData(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                if (typeof importedData === 'object' && !Array.isArray(importedData)) {
+                    if (confirm("⚠️ هل أنت متأكد من استعادة هذه النسخة؟ سيتم استبدال البيانات الحالية بالنسخة الاحتياطية المرفوعة.")) {
+                        projectSheets = importedData;
+                        saveToLocalStorage();
+                        renderTabs();
+                        switchSheet("MASTER_TOTAL");
+                        alert("تم استعادة كافة الشيتات والبيانات بنجاح وأمان 🛡️✅");
+                    }
+                } else { alert("ملف النسخة الاحتياطية غير صالح!"); }
+            } catch(err) { alert("حدث خطأ أثناء قراءة ملف الحماية!"); }
+            input.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    function processMasterExcel(input) {
+        if (!isAdmin || currentSheet === "MASTER_TOTAL") return;
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, {type: 'array'});
+            const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rawRows = XLSX.utils.sheet_to_json(worksheet, {header: 1, defval: ""});
+            let headerRowIndex = -1;
+            let idxCode = 2, idxName = 3, idxUnit = 4, idxIn = 5, idxReturn = -1, idxOut = 6, idxBal = 7, idxNotes = 8;
+            for (let i = 0; i < rawRows.length; i++) {
+                let rowCells = rawRows[i].map(c => String(c).trim());
+                if (rowCells.some(c => c.includes("الصنف"))) {
+                    headerRowIndex = i;
+                    rawRows[i].forEach((cell, idx) => {
+                        let txt = String(cell).trim().replace(/\s+/g, '');
+                        if (txt === "م") idxCode = idx;
+                        if (txt.includes("الصنف")) idxName = idx;
+                        if (txt.includes("الوحدة")) idxUnit = idx;
+                        if (txt.includes("الوارد")) idxIn = idx;
+                        if (txt.includes("المرتجع")) idxReturn = idx;
+                        if (txt.includes("المنصرف")) idxOut = idx;
+                        if (txt.includes("الرصيد")) idxBal = idx;
+                        if (txt.includes("الملاحظات") || txt.includes("ملاحظات")) idxNotes = idx;
+                    });
+                    break;
+                }
+            }
+            if (headerRowIndex === -1) headerRowIndex = 0;
+            let sheetStock = [];
+            for (let i = headerRowIndex + 1; i < rawRows.length; i++) {
+                const row = rawRows[i];
+                if (!row || row.length <= idxName) continue;
+                let nameVal = row[idxName] !== undefined ? String(row[idxName]).trim() : "";
+                if (nameVal === "" || nameVal === "الصنف" || nameVal.includes("جدول")) continue;
+                let codeVal = row[idxCode] !== undefined ? String(row[idxCode]).trim() : "-";
+                let unitVal = row[idxUnit] !== undefined ? String(row[idxUnit]).trim() : "-";
+                let inVal = row[idxIn] !== undefined ? parseFloat(row[idxIn]) || 0 : 0;
+                let retVal = (idxReturn !== -1 && row[idxReturn] !== undefined) ? parseFloat(row[idxReturn]) || 0 : 0;
+                let outVal = row[idxOut] !== undefined ? parseFloat(row[idxOut]) || 0 : 0;
+                let balanceVal = row[idxBal] !== undefined ? parseFloat(row[idxBal]) || 0 : ((inVal + retVal) - outVal);
+                let notesVal = row[idxNotes] !== undefined ? String(row[idxNotes]).trim() : "-";
+                sheetStock.push({
+                    code: codeVal, name: nameVal, unit: unitVal, incoming: inVal, returned: retVal, outgoing: outVal,
+                    balance: Number(balanceVal.toFixed(3)), notes: notesVal
+                });
+            }
+            projectSheets[currentSheet] = sheetStock;
+            saveToLocalStorage();
+            renderWarehouseTable();
+            alert(`تم الاستيراد بنجاح داخل شيت (${currentSheet})!`);
+            input.value = '';
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    function saveSingleItem(e) {
+        e.preventDefault();
+        if (!isAdmin || currentSheet === "MASTER_TOTAL") return;
+        const code = document.getElementById('mCode').value.trim() || "-";
+        const name = document.getElementById('mName').value.trim();
+        const unit = document.getElementById('mUnit').value.trim() || "-";
+        const incoming = parseFloat(document.getElementById('mIn').value) || 0;
+        const returned = parseFloat(document.getElementById('mReturn').value) || 0;
+        const outgoing = parseFloat(document.getElementById('mOut').value) || 0;
+        const notes = document.getElementById('mNotes').value.trim() || "-";
+        let currentStock = projectSheets[currentSheet] || [];
+
+        if (currentEditIndex !== -1) {
+            currentStock[currentEditIndex] = {
+                code, name, unit, incoming, returned, outgoing,
+                balance: Number(((incoming + returned) - outgoing).toFixed(3)), notes
+            };
+        } else {
+            const targetItem = currentStock.find(item => item.name.toLowerCase() === name.toLowerCase());
+            if (targetItem) {
+                targetItem.code = code !== "-" ? code : targetItem.code;
+                targetItem.unit = unit !== "-" ? unit : targetItem.unit;
+                if (document.getElementById('mIn').value !== "") targetItem.incoming = incoming;
+                if (document.getElementById('mReturn').value !== "") targetItem.returned = returned;
+                if (document.getElementById('mOut').value !== "") targetItem.outgoing = outgoing;
+                targetItem.balance = Number(((targetItem.incoming + (targetItem.returned || 0)) - targetItem.outgoing).toFixed(3));
+                targetItem.notes = notes !== "-" ? notes : targetItem.notes;
+            } else {
+                const balance = Number(((incoming + returned) - outgoing).toFixed(3));
+                currentStock.push({ code, name, unit, incoming, returned, outgoing, balance, notes });
+            }
+        }
+        projectSheets[currentSheet] = currentStock;
+        saveToLocalStorage();
+        renderWarehouseTable();
+        resetFormState();
+        alert("تم حفظ وتحديث البند بنجاح ✅");
+    }
+
+    function startEditItem(index) {
+        if (!isAdmin || currentSheet === "MASTER_TOTAL") return;
+        currentEditIndex = index;
+        const item = projectSheets[currentSheet][index];
+        document.getElementById('mCode').value = item.code;
+        document.getElementById('mName').value = item.name;
+        document.getElementById('mUnit').value = item.unit;
+        document.getElementById('mIn').value = item.incoming;
+        document.getElementById('mReturn').value = item.returned || 0;
+        document.getElementById('mOut').value = item.outgoing;
+        document.getElementById('mNotes').value = item.notes;
+        document.getElementById('formTitle').innerText = `📝 تعديل بند في [${currentSheet}]`;
+        document.getElementById('submitFormBtn').innerText = "تحديث التعديلات";
+        document.getElementById('cancelEditBtn').style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteSingleItem(index) {
+        if (!isAdmin || currentSheet === "MASTER_TOTAL") return;
+        const item = projectSheets[currentSheet][index];
+        if (confirm(`هل أنت متأكد من حذف البند: (${item.name})؟`)) {
+            projectSheets[currentSheet].splice(index, 1);
+            saveToLocalStorage();
+            renderWarehouseTable();
+            if (currentEditIndex === index) resetFormState();
+            alert("تم الحذف بنجاح 🗑️");
+        }
+    }
+
+    function generateMasterTotalStock() {
+        let masterMap = {};
+        Object.keys(projectSheets).forEach(sheetName => {
+            let items = projectSheets[sheetName] || [];
+            items.forEach(item => {
+                let key = item.name.trim().toLowerCase();
+                if (!masterMap[key]) {
+                    masterMap[key] = {
+                        code: item.code, name: item.name, unit: item.unit,
+                        incoming: 0, returned: 0, outgoing: 0, balance: 0, sources: [sheetName]
+                    };
+                } else {
+                    if(!masterMap[key].sources.includes(sheetName)) masterMap[key].sources.push(sheetName);
+                }
+                masterMap[key].incoming += item.incoming || 0;
+                masterMap[key].returned += item.returned || 0;
+                masterMap[key].outgoing += item.outgoing || 0;
+                masterMap[key].balance += item.balance || 0;
+            });
+        });
+        Object.values(masterMap).forEach(item => {
+            item.incoming = Number(item.incoming.toFixed(3));
+            item.returned = Number(item.returned.toFixed(3));
+            item.outgoing = Number(item.outgoing.toFixed(3));
+            item.balance = Number(item.balance.toFixed(3));
+        });
+        return Object.values(masterMap);
+    }
+
+    function renderWarehouseTable() {
+        const tbody = document.getElementById('warehouseTableBody');
+        tbody.innerHTML = "";
+        let activeItems = [];
+        let displayMaster = currentSheet === "MASTER_TOTAL";
+        if (displayMaster) activeItems = generateMasterTotalStock();
+        else activeItems = projectSheets[currentSheet] || [];
+
+        if (activeItems.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${(isAdmin && !displayMaster) ? 9 : 8}" style="text-align:center; color:#999; padding:30px; font-weight:bold;">لا توجد أي بيانات.</td></tr>`;
+            return;
+        }
+        activeItems.forEach((item, index) => {
+            let actionTd = (isAdmin && !displayMaster) ? `<td>
+                <button type="button" class="btn-edit" onclick="startEditItem(${index})">تعديل 📝</button>
+                <button type="button" class="btn-delete-item" onclick="deleteSingleItem(${index})">حذف ❌</button>
+            </td>` : '';
+            let noteOrSource = displayMaster ? `<span style="color:#8e44ad; font-weight:bold; font-size:11px;">📌 شيت: ${item.sources.join('، ')}</span>` : `<small style="color:#555;">${item.notes}</small>`;
+            const row = `<tr>
+                <td><strong>${item.code}</strong></td>
+                <td class="align-right">${item.name}</td>
+                <td><span style="color:#16a085; font-weight:bold;">${item.unit}</span></td>
+                <td style="color:#2e7d32; font-weight:bold;">${item.incoming}</td>
+                <td style="color:#1565c0; font-weight:bold; background-color: #f4fafd;">${item.returned || 0}</td>
+                <td style="color:#c62828; font-weight:bold;">${item.outgoing}</td>
+                <td><span class="res-badge" style="${displayMaster ? 'background-color:#8e44ad;' : ''}">${item.balance}</span></td>
+                <td>${noteOrSource}</td>
+                ${actionTd}
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    }
+
+    function resetFormState() {
+        currentEditIndex = -1;
+        document.getElementById('stockForm').reset();
+        document.getElementById('formTitle').innerText = "لوحة الإدارة والرفع";
+        document.getElementById('submitFormBtn').innerText = "حفظ/تحديث البند";
+        document.getElementById('cancelEditBtn').style.display = "none";
+    }
+
+    function clearCurrentSheetData() {
+        if (currentSheet === "MASTER_TOTAL") return;
+        if (confirm(`هل أنت متأكد من حذف بيانات شيت [ ${currentSheet} ]؟`)) {
+            projectSheets[currentSheet] = [];
+            saveToLocalStorage();
+            renderWarehouseTable();
+            resetFormState();
+        }
+    }
+
+    function saveToLocalStorage() { localStorage.setItem('multi_warehouse_sheets', JSON.stringify(projectSheets)); }
+    function filterWarehouseTable() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const rows = document.querySelectorAll('#warehouseTableBody tr');
+        rows.forEach(row => { row.style.display = row.innerText.toLowerCase().includes(query) ? "" : "none"; });
+    }
+
+    renderTabs();
+    switchSheet("MASTER_TOTAL");
+</script>
+
+</body></html>
